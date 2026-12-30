@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths: [book/**, .github/workflows/publish.yaml]
+  workflow_dispatch:
 
 permissions:
   contents: write
