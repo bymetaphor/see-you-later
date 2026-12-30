@@ -1,0 +1,20 @@
+#import "template.typ": book
+
+#show: book.with(
+  title: "See You Later",
+  version: "1",
+  author: "Metaphor",
+  subtitle: "Attack on Titan · The Final Arc",
+  credit: [Based on _Attack on Titan_ by Hajime Isayama],
+  running-head: "Tribute to AnR",
+  first-chapter: 136,
+  pdf: "see-you-later.pdf",
+  repo: "https://github.com/bymetaphor/see-you-later",
+)
+
+#include "chapters/136-nothing-stops.typ"
+#include "chapters/137-the-neck.typ"
+#include "chapters/138-guard.typ"
+#include "chapters/139-i-didnt-lose.typ"
+#include "chapters/140-the-scarf.typ"
+#include "chapters/141-you-are-free.typ"

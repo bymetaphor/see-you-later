@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fdfcf9, #161514);
+  --ink: light-dark(#22201d, #d9d5ce);
+  --muted: light-dark(#6f6a62, #96918a);
+}
+
+body {
+  max-width: 33rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.2rem/1.65 "Libertinus Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+
+/* Small capitals line */
+header p, header a, h2 small, footer {
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Title page: exactly one screen */
+header {
+  display: flex; flex-direction: column; align-items: center;
+  box-sizing: border-box; min-height: 100vh; min-height: 100svh;
+  padding: 26vh 0 3rem; text-align: center;
+}
+h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 400; line-height: 1.15; }
+h1::after { content: ""; display: block; width: 6rem; margin: 1.6rem auto; border-top: 1px solid var(--muted); }
+header p { margin: 0.2rem 0; }
+header .author { margin-top: auto; padding-top: 3rem; color: var(--ink); }
+header .credit { font-size: 0.95rem; font-style: italic; letter-spacing: 0; text-transform: none; }
+header a { margin-top: 2rem; }
+
+/* Contents */
+nav { padding: 5rem 0 0; }
+nav ol { width: fit-content; margin: 0 auto; padding: 0; }
+nav li { margin: 0.6rem 0; }
+nav .prefix { margin-right: 1rem; color: var(--muted); }
+
+/* Chapters */
+h2 { margin: 10rem 0 4rem; scroll-margin-top: 5rem; font-size: 2rem; font-weight: 400; line-height: 1.2; text-align: center; }
+h2 small { display: block; margin-bottom: 0.8rem; }
+main p { margin: 0; hyphens: auto; text-align: justify; text-wrap: pretty; }
+main p + p { text-indent: 1.4em; }
+
+/* End */
+footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; padding: 9rem 0 4rem; }
+
+@media (max-width: 34rem) {
+  body { font-size: 1.125rem; }
+  main p { text-align: left; hyphens: manual; }
+}

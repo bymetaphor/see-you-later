@@ -1,0 +1,52 @@
+# Every merge that touches the book updates the website and its PDF.
+# If `version` in book/main.typ is new, the PDF is also published as a release.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: [book/**, .github/workflows/publish.yaml]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: 0.15.1
+
+      - name: Build
+        run: |
+          mkdir site
+          typst compile --features html --format html book/main.typ site/index.html
+          typst compile book/main.typ site/see-you-later.pdf
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: pages
+
+      - name: Release, if the version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^ *version: "\([^"]*\)".*/\1/p' book/main.typ)
+          test -n "$version"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "Version $version is already released."
+          else
+            gh release create "v$version" site/see-you-later.pdf \
+              --target "$GITHUB_SHA" --title "Version $version" --generate-notes
+          fi
