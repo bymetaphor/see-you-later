@@ -19,6 +19,9 @@ jobs:
           typst compile --features html --format html book/main.typ site/index.html
           typst compile book/main.typ site/see-you-later.pdf
           cp -r book/assets site/
+          typst compile --pages 1 --ppi 150 book/main.typ site/title-page.png
+          typst compile --root . --ppi 72 book/card.typ site/preview.png
+          rm site/title-page.png
       - uses: actions/upload-artifact@v7
         with:
           name: preview

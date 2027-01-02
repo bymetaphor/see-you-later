@@ -34,11 +34,12 @@
       meta(property: "og:title", content: title)
       meta(property: "og:description", content: description)
       meta(property: "og:url", content: url)
-      if cover != none {
-        meta(property: "og:image", content: url + cover.image)
-        meta(property: "og:image:alt", content: "Cover of " + title)
-        meta(name: "twitter:card", content: "summary_large_image")
-      }
+      // Rendered from the title page by the workflows, see card.typ.
+      meta(property: "og:image", content: url + "preview.png")
+      meta(property: "og:image:width", content: "1200")
+      meta(property: "og:image:height", content: "630")
+      meta(property: "og:image:alt", content: "Cover of " + title)
+      meta(name: "twitter:card", content: "summary_large_image")
       el("style", read("style.css"))
     })
     html.body({

@@ -20,7 +20,7 @@ Leave an empty line between paragraphs.
 
 Stick to text and italics; layout commands don't work on the website. New chapters also need an `#include` line in [`book/main.typ`](book/main.typ).
 
-**Cover:** set `cover` in [`book/main.typ`](book/main.typ). Images live in [`book/assets`](book/assets). PNG and JPEG work; convert others first (`ffmpeg -i in.webp -q:v 2 book/assets/cover.jpg`).
+**Cover:** set `cover` in [`book/main.typ`](book/main.typ). Images live in [`book/assets`](book/assets). PNG and JPEG work; convert others first (`ffmpeg -i in.webp -q:v 2 book/assets/cover.jpg`). Link previews show the PDF title page, rendered by the workflows with [`book/card.typ`](book/card.typ).
 
 ```typst
 cover: "assets/cover.png",     // small image below the title
