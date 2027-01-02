@@ -20,7 +20,19 @@ Leave an empty line between paragraphs.
 
 Stick to text and italics; layout commands don't work on the website. New chapters also need an `#include` line in [`book/main.typ`](book/main.typ).
 
-**Cover:** add `book/cover.png` and uncomment the `cover` line in [`book/main.typ`](book/main.typ). It appears on the title page, in the PDF and in link previews.
+**Cover:** set `cover` in [`book/main.typ`](book/main.typ). Put the image in `book/` with a name starting with `cover`. PNG and JPEG work; convert others first (`ffmpeg -i in.webp -q:v 2 book/cover.jpg`).
+
+```typst
+cover: "cover.png",            // small image below the title
+
+cover: (
+  image: "cover.jpg",
+  layout: "full",              // "full" page, or "below" the title
+  opacity: 30%,                // lower fades into the page
+  width: 100%,                 // size of a "below" image
+  ink: none,                   // title page text colour, e.g. white
+),
+```
 
 **Preview:** download `preview` from your pull request's Check run, or run this with Typst 0.15.1:
 

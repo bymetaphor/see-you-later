@@ -1,6 +1,15 @@
 // "Chapters 136–141", counted from the headings.
 #let chapter-range(first) = context [Chapters #first–#(first + query(heading).len() - 1)]
 
+// Fills in the cover settings. A plain file name means a small image below the title.
+#let cover-options(cover) = {
+  if cover == none { return none }
+  if type(cover) == str { cover = (image: cover) }
+  let options = (image: none, layout: "below", width: 100%, opacity: 100%, ink: none) + cover
+  assert(options.layout in ("below", "full"), message: "cover layout must be \"below\" or \"full\"")
+  options
+}
+
 // web
 #let web(title: "", version: "", author: "", subtitle: "", range: [], credit: [], cover: none, pdf: "", url: "", repo: "", body) = {
   let el(tag, body, ..attrs) = html.elem(tag, attrs: attrs.named(), body)
@@ -26,20 +35,32 @@
       meta(property: "og:description", content: description)
       meta(property: "og:url", content: url)
       if cover != none {
-        meta(property: "og:image", content: url + cover)
+        meta(property: "og:image", content: url + cover.image)
         meta(property: "og:image:alt", content: "Cover of " + title)
         meta(name: "twitter:card", content: "summary_large_image")
       }
       el("style", read("style.css"))
     })
     html.body({
-      el("header", {
+      let full = cover != none and cover.layout == "full"
+      let header-attrs = (:)
+      if cover != none {
+        let style = "--cover-width:" + repr(cover.width) + ";--cover-opacity:" + repr(cover.opacity)
+        if cover.ink != none { style += ";--cover-ink:" + cover.ink.to-hex() }
+        header-attrs.style = style
+        header-attrs.class = "cover-" + cover.layout + if cover.ink != none { " cover-ink" } else { "" }
+      }
+      let picture = if cover != none {
+        // `image` embeds the file, so it also shows in the `typst watch` preview.
+        el("div", class: "cover", image(cover.image, alt: "Cover of " + title))
+      }
+
+      el("header", ..header-attrs, {
+        if full { picture }
         el("h1", title)
         el("p", subtitle)
         el("p", range)
-        if cover != none {
-          el("img", none, class: "cover", src: cover, alt: "Cover of " + title)
-        }
+        if not full { picture }
         el("p", class: "author", author)
         el("p", class: "credit", credit)
         el("a", href: pdf, download: "", "Download PDF")
@@ -66,27 +87,33 @@
     margin: (inside: 0.8in, outside: 0.65in, top: 0.85in, bottom: 0.8in))
 
   // Title page
-  align(center, {
+  // Opacity is a sheet of white laid over the image.
+  let picture(fit) = {
+    image(cover.image, width: 100%, height: 100%, fit: fit)
+    place(top + left, rect(width: 100%, height: 100%, fill: white.transparentize(cover.opacity)))
+  }
+  let full = cover != none and cover.layout == "full"
+  page(background: if full { picture("cover") }, align(center, {
+    set text(fill: cover.ink) if cover != none and cover.ink != none
     v(1.6in)
     text(size: 30pt, title)
     v(0.5em)
-    line(length: 1.2in, stroke: 0.5pt)
+    line(length: 1.2in, stroke: 0.5pt + if cover != none and cover.ink != none { cover.ink } else { black })
     v(0.5em)
     caps(subtitle)
     v(0.2em)
     caps(range)
-    if cover == none { v(1fr) } else {
+    if cover == none or full { v(1fr) } else {
       // The image takes whatever height is left on the page.
       block(height: 1fr, width: 100%, inset: (y: 1.5em),
-        image(cover, width: 100%, height: 100%, fit: "contain"))
+        align(center, box(width: cover.width, height: 100%, picture("contain"))))
     }
     caps(author)
     v(0.6em)
     text(size: 9pt, style: "italic", credit)
     v(0.2em)
     text(size: 9pt, [Version #version])
-  })
-  pagebreak()
+  }))
 
   // Contents
   v(0.9in)
@@ -134,6 +161,7 @@
   set text(lang: "en", region: "US")
   set heading(numbering: "1")
 
+  let cover = cover-options(cover)
   let args = (title: title, version: version, author: author, subtitle: subtitle,
     range: chapter-range(first-chapter), credit: credit, cover: cover)
   let chapters = { counter(heading).update(first-chapter - 1); body }
