@@ -40,7 +40,7 @@ header.cover-full .cover {
   position: absolute; z-index: -1; top: 0; left: calc(50% - 50vw);
   width: 100vw; height: 100%; margin: 0;
 }
-header.cover-full .cover img { width: 100%; max-width: none; height: 100%; max-height: none; object-fit: cover; }
+header.cover-full .cover img { width: 100%; max-width: none; height: 100%; max-height: none; object-fit: contain; }
 header.cover-ink, header.cover-ink :is(p, a) { color: var(--cover-ink); }
 html { overflow-x: clip; }
 header .author { margin-top: auto; padding-top: 3rem; color: var(--ink); }

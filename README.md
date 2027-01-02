@@ -28,7 +28,7 @@ cover: "assets/cover.png",     // small image below the title
 cover: (
   image: "assets/cover.jpg",
   layout: "full",              // "full" page, or "below" the title
-  opacity: 30%,                // lower fades into the page
+  opacity: 20%,                // lower fades into the page
   width: 100%,                 // size of a "below" image
   ink: none,                   // title page text colour, e.g. white
 ),
