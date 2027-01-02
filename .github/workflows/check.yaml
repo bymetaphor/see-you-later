@@ -18,7 +18,7 @@ jobs:
           mkdir site
           typst compile --features html --format html book/main.typ site/index.html
           typst compile book/main.typ site/see-you-later.pdf
-          find book -maxdepth 1 -name 'cover*' -exec cp {} site/ \;
+          cp -r book/assets site/
       - uses: actions/upload-artifact@v7
         with:
           name: preview

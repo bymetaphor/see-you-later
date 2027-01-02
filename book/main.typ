@@ -8,7 +8,7 @@
   credit: [Based on _Attack on Titan_ by Hajime Isayama],
   running-head: "Tribute to AnR",
   first-chapter: 136,
-  cover: "cover.png",
+  cover: "assets/cover.png",
   pdf: "see-you-later.pdf",
   url: "https://bymetaphor.github.io/see-you-later/",
   repo: "https://github.com/bymetaphor/see-you-later",
